@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Background circle -->
+    <path
+        android:fillColor="#E0E0E0"
+        android:pathData="M100,10
+                          A90,90 0 1,1 99.9,10 z" />
+
+    <!-- Astronaut helmet -->
+    <path
+        android:fillColor="#424242"
+        android:pathData="M60,80
+                          h80
+                          a20,20 0 0 1 20,20
+                          v20
+                          h-120
+                          v-20
+                          a20,20 0 0 1 20,-20z" />
+
+    <!-- Visor -->
+    <path
+        android:fillColor="#212121"
+        android:pathData="M70,90 h60 v15 h-60z" />
+
+    <!-- Suit body -->
+    <path
+        android:fillColor="#BDBDBD"
+        android:pathData="M60,120 h80 v40 h-80z" />
+</vector>

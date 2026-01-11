@@ -1,0 +1,119 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Thư viện model-viewer -->
+    <script type="module"
+            src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+    </script>
+    <script nomodule
+            src="https://unpkg.com/@google/model-viewer/dist/model-viewer-legacy.js">
+    </script>
+
+    <style>
+        html, body {
+          margin: 0;
+          height: 100%;
+          background: #edeff7;
+        }
+        model-viewer {
+          width: 100%;
+          height: 100%;
+          --poster-color: transparent;
+        }
+    </style>
+</head>
+<body>
+<!-- Mặc định load Astronaut -->
+<model-viewer
+        id="modelViewer"
+        src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+        alt="A 3D model"
+        camera-controls
+        shadow-intensity="1">
+</model-viewer>
+
+<script>
+    const mv = document.getElementById('modelViewer');
+
+    const ROTATE_SPEED_DEG = 240;
+    let rotating = false;
+    let lastTime = 0;
+
+    // góc gốc để auto-play tiếp tục mượt nếu user xoay tay
+    let baseTheta = 0;
+
+    function fastRotate(timestamp) {
+      if (!rotating) return;
+
+      if (lastTime) {
+        const delta = (timestamp - lastTime) / 1000;
+
+        const orbit = mv.getCameraOrbit();
+
+        // tính theta mới dựa trên theta hiện tại (user) + offset auto-play
+        const deltaThetaRad = ROTATE_SPEED_DEG * Math.PI / 180 * delta;
+        const newTheta = orbit.theta + deltaThetaRad;
+
+        mv.cameraOrbit = `${newTheta}rad ${orbit.phi}rad ${orbit.radius}m`;
+      }
+
+      lastTime = timestamp;
+      requestAnimationFrame(fastRotate);
+    }
+
+    // --- USER DRAG EVENT HANDLING ---
+    let isDragging = false;
+
+    function onUserDragStart() {
+      isDragging = true;
+      // không tắt auto play
+    }
+
+    function onUserDragEnd() {
+      isDragging = false;
+      // cập nhật góc gốc theo góc mới để auto-play không bị giật
+      const orbit = mv.getCameraOrbit();
+      baseTheta = orbit.theta;
+    }
+
+    mv.addEventListener("mousedown", onUserDragStart);
+    mv.addEventListener("touchstart", onUserDragStart);
+
+    mv.addEventListener("mouseup", onUserDragEnd);
+    mv.addEventListener("touchend", onUserDragEnd);
+
+
+    // --- PLAY & PAUSE --- (gọi từ Kotlin)
+    window.playModel = function () {
+      rotating = true;
+      lastTime = 0;
+
+      const orbit = mv.getCameraOrbit();
+      baseTheta = orbit.theta;
+
+      requestAnimationFrame(fastRotate);
+    };
+
+    window.pauseModel = function () {
+      rotating = false;
+    };
+
+    // --- SET MODEL URL MỚI --- (gọi từ Kotlin: setModel('https://.../xxx.glb'))
+    window.setModel = function (url) {
+      if (!url) return;
+
+      // dừng xoay tạm thời, lần sau bấm Play sẽ xoay lại
+      rotating = false;
+      lastTime = 0;
+
+      mv.src = url;
+      // có thể đổi alt nếu muốn
+      mv.alt = "3D model: " + url.substring(url.lastIndexOf('/') + 1);
+    };
+</script>
+
+</body>
+</html>

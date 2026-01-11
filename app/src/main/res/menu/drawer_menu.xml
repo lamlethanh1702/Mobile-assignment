@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Icon 1: News (list bài báo) -->
+    <item
+        android:id="@+id/nav_news_reader"
+        android:icon="@drawable/ic_nav_news_reader"
+        />
+
+    <!-- Icon 2: 3D cube -->
+    <item
+        android:id="@+id/nav_3d_viewer"
+        android:icon="@drawable/ic_nav_3d_viewer"
+         />
+
+    <!-- Icon 3: Play trong vòng tròn -->
+    <item
+        android:id="@+id/nav_youtube_stream"
+        android:icon="@drawable/ic_nav_youtube_stream"
+        />
+
+</menu>

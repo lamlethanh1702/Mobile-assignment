@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Cạnh ngoài của cube -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#9EA4B3"
+        android:strokeWidth="1.8"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:pathData="M12 2 L20 7 L20 17 L12 22 L4 17 L4 7 Z" />
+
+    <!-- Đường chia mặt trái/phải -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#9EA4B3"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M12 12 L12 22" />
+
+    <!-- Đường chia mặt trước -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#9EA4B3"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M4 7 L12 12 L20 7" />
+</vector>

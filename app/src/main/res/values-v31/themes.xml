@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.SmartApp.Splash" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Màu nền system splash -->
+        <item name="android:windowSplashScreenBackground">#2BB7EA</item>
+
+        <!-- Icon/logo hiện ở system splash -->
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/logo</item>
+
+        <!-- Sau system splash, dùng tiếp theme nào cho activity -->
+
+
+        <!-- Cho máy < Android 12 vẫn thấy nền xanh -->
+        <item name="android:windowBackground">#2BB7EA</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

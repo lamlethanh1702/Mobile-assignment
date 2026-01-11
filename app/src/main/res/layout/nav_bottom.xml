@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/navBottom"
+    android:layout_width="match_parent"
+    android:layout_height="72dp"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginBottom="16dp"
+    app:cardCornerRadius="36dp"
+    app:cardUseCompatPadding="true"
+    app:cardElevation="10dp"
+    android:background="@android:color/transparent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <!-- News Reader -->
+        <ImageButton
+            android:id="@+id/btnBottomNews"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:padding="8dp"
+            android:contentDescription="News Reader"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_nav_news_reader"
+            android:tint="#9EA4B3" />
+
+        <!-- 3D Viewer -->
+        <ImageButton
+            android:id="@+id/btnBottom3D"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:padding="8dp"
+            android:contentDescription="3D Viewer"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_nav_3d_viewer"
+            android:tint="#9EA4B3" />
+
+        <!-- Youtube Stream (active) -->
+        <LinearLayout
+            android:id="@+id/btnBottomYoutubeContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <ImageButton
+                android:id="@+id/btnBottomYoutube"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:padding="4dp"
+                android:contentDescription="Youtube Stream"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_nav_youtube_stream"
+                android:tint="#9EA4B3" />
+
+            <!-- Chấm xanh dưới icon active -->
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

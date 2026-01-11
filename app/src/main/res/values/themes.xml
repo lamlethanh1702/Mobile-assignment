@@ -1,0 +1,58 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+    </style>
+
+    <!-- Theme dùng cho toàn app -->
+    <style name="Theme.MyApplication" parent="Base.Theme.MyApplication" />
+
+    <!-- Theme cho SplashActivity + system splash -->
+    <style name="Theme.SmartApp.Splash" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="android:windowSplashScreenBackground">#2BB7EA</item>
+
+
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/logo</item>
+
+
+
+
+        <!-- Cho máy < Android 12 -->
+        <item name="android:windowBackground">#2BB7EA</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <!-- ChipTopicStyle giữ nguyên như bạn -->
+    <style name="ChipTopicStyle" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+
+        <!-- Nền trắng khi chưa chọn -->
+        <item name="chipBackgroundColor">@color/chip_topic_bg</item>
+
+        <!-- Viền xanh dương -->
+        <item name="chipStrokeColor">@color/chip_topic_border</item>
+        <item name="chipStrokeWidth">2dp</item>
+
+        <!-- Màu chữ đổi theo trạng thái -->
+        <item name="android:textColor">@color/chip_topic_text</item>
+
+        <!-- Padding nội bộ -->
+        <item name="chipMinHeight">36dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+
+        <!-- Loại bỏ icon mặc định của Chip -->
+        <item name="chipIconVisible">false</item>
+        <item name="checkedIconVisible">false</item>
+
+        <!-- Ripple nhẹ khi click -->
+        <item name="rippleColor">@color/chip_topic_ripple</item>
+
+        <!-- Bo tròn đẹp -->
+        <item name="shapeAppearance">@style/ShapeAppearance.Material3.Corner.Full</item>
+    </style>
+
+</resources>
